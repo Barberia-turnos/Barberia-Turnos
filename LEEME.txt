@@ -1,0 +1,93 @@
+=====================================================
+NUEVO: GESTIÓN DE CORTES (botón GESTIÓN, arriba, en la fila ADMIN · GESTIÓN · CLIENTES)
+=====================================================
+- Cada turno que agendás en el panel queda registrado como un corte: día, hora, cliente y valor.
+  El valor sale solo según la fecha ($11.000 hasta el 13/12/2026 y $13.000 desde el 14/12). Para otro cambio de
+  precio, buscá CUT_PRICES en admin.html y agregá una línea con la fecha y el valor.
+- Si borrás un turno suelto, ese corte desaparece del registro. Si dejás el turno, el corte queda aunque
+  pase la semana. "Eliminar día" y "Eliminar semana" NO borran los cortes que ya pasaron (solo sacan los que
+  todavía no pasaron).
+- Los turnos que ya estaban agendados antes de esta versión se pasan solos al registro la primera vez que entrás
+  como administrador.
+- En modo administrador ya no aparece el cartel de "Modo administrador".
+- Pantalla: se elige el mes. Arriba figura lo ganado en el mes (solo cortes que ya pasaron) y, aparte, lo que está
+  por venir. Se puede ver "Por fecha" o "Por cliente" (qué días vino cada uno, a qué hora y cuánto pagó).
+- Cortes gratis: los turnos de Grabiel Oviedo (papá) y Tomás Villonga (Villa) quedan en $0 ("Gratis") pero SÍ
+  cuentan en la cantidad de cortes. Para sumar a otra persona, buscá CORTES_GRATIS en admin.html y agregá su
+  nombre en minúscula y sin tildes. Si editás a mano el valor de un corte, ese valor no se vuelve a tocar.
+- La X de arriba a la derecha cierra Gestión sin tener que bajar hasta el final.
+- Botón "Editar" en cada corte (fecha, hora, cliente, valor, o eliminarlo) y "+ Agregar corte" para anotar uno a mano.
+- "PDF del mes" y "PDF total" (todos los meses, con resumen por mes y total general). Incluyen solo cortes realizados.
+- Los datos se guardan en la colección bookingDetails (privada, solo administrador): NO hace falta cambiar las
+  reglas de Firestore.
+
+=====================================================
+NUEVO: TURNOS PARA LAS FIESTAS (22, 23, 24 y 29, 30, 31 de diciembre)
+=====================================================
+- En admin.html hay una tarjeta "Fiestas": con el interruptor elegís si los clientes ven o no el botón
+  "Turnos para las fiestas" en la página principal (index.html).
+- Desde esa tarjeta agendás, bloqueás y liberás horarios de esas 6 fechas, igual que en la semana.
+- Los 6 días de fiestas atienden de 14:00 a 21:00 (un turno por hora). Para cambiar un día, buscá
+  FIESTA_HORARIOS en admin.html y en index.html (los dos archivos tienen que quedar iguales).
+  Ejemplo: 24:["14:00","15:00"]
+- "Eliminar semana" NO borra los turnos de las fiestas ni el interruptor.
+- Historias de Instagram: botón "Historia IG de fiestas" en la tarjeta. Del 22 al 24 aparece el arbolito y del 29
+  al 31 las copas, chicos y transparentes, pegados a los bordes: arriba a la izquierda y abajo a la derecha.
+  Si la historia mezcla las dos etapas, salen los dos dibujos en las 4 esquinas. También aparecen si generás la historia de un día o de la semana que incluya
+  esas fechas.
+  Arriba de "Turnos disponibles" dice NAVIDAD (22 al 24), AÑO NUEVO (29 al 31) o NAVIDAD Y AÑO NUEVO si se mezclan.
+- No hace falta cambiar las reglas de Firestore.
+- Hay que subir los DOS archivos: index.html y admin.html.
+
+PRECIO DE LA HISTORIA: hasta el 13 de diciembre de 2026 dice $11.000 y desde el lunes 14 dice $13.000
+(se elige solo según la fecha que muestra la historia). Para otro cambio de precio, buscá STORY_PRICES
+en admin.html y agregá una línea con la fecha y el texto.
+
+HISTORIA DE FIESTAS: en la tarjeta "Fiestas", el botón "Historia IG" deja elegir una fecha o varias
+(por ejemplo 22, 23 y 24 juntas, en columnas, como la historia de la semana).
+
+OTROS CAMBIOS: botón "Copiar link" en el panel; el fondo de la historia se elige al azar entre 3 fotos
+(ya no se elige a mano); texto de la historia: "Sacá tu turno online" + WhatsApp e Instagram, con lugar
+para el sticker de link de Instagram.
+
+TOMÁS OVIEDO — BARBERÍA · TURNOS
+
+ARCHIVOS
+- index.html: página del CLIENTE (solo ver horarios y pedir turno por WhatsApp). Sin nada de administrador.
+- admin.html: página del ADMINISTRADOR (login, agendar, eliminar, copiar disponibilidad).
+- firestore.rules: reglas de seguridad de Firestore (no cambiaron).
+
+CÓMO ACTUALIZAR GITHUB PAGES
+1. Entrá al repositorio Barberia-Turnos en GitHub.
+2. Reemplazá index.html y subí admin.html (Add file > Upload files).
+3. Commit changes. Esperá unos minutos y recargá con Ctrl+F5.
+4. El cliente usa  https://TU-USUARIO.github.io/Barberia-Turnos/
+   Vos entrás por  https://TU-USUARIO.github.io/Barberia-Turnos/admin.html  (no compartas este link).
+
+CAMBIOS DE ESTA VERSIÓN
+- Recordatorio por WhatsApp (admin): al agendar podés cargar el teléfono del cliente. Al tocar un turno ocupado se abre su detalle, con el botón "Recordar por WhatsApp" (mensaje listo), guardar/editar teléfono y eliminar. En el panel "ADMIN" cada turno con teléfono tiene un botón "Recordar". El teléfono se guarda en bookingDetails (solo el administrador lo ve).
+- Clientes guardados (admin): al agendar se cargan Nombre, Apodo, Servicio y Número. Se guardan, y la próxima vez que escribas el nombre se completan solos los demás datos. REQUIERE publicar las reglas nuevas (firestore.rules, colección clients).
+- Aviso 1 hora antes (admin): con el panel abierto, 1 hora antes de cada turno con número aparece un cartel arriba con el botón "Enviar": abre tu WhatsApp con el mensaje listo, dirigido por el apodo. Vos tocás enviar. No es un envío 100% automático (eso requiere WhatsApp Business API y un servidor).
+- Los horarios que ya pasaron se ponen en gris en TODA la semana (días anteriores completos y, hoy, las horas ya transcurridas). Al cliente también se le ven en gris los turnos ocupados que ya pasaron.
+- Página separada para el cliente y para el administrador.
+
+NOTA DE SEGURIDAD
+Separar los archivos oculta el panel, pero la seguridad real sigue estando en las reglas de Firestore (solo el admin puede escribir y ver nombres).
+
+CAMBIOS (diseño y privacidad)
+- Colores en negro/gris oscuro.
+- La dirección ya no se publica: el botón abre WhatsApp para que te la pidan en privado.
+- "Alias" ahora se llama "Apodo" (los datos ya guardados se mantienen).
+
+HISTORIAS DE INSTAGRAM (admin)
+- Botón "Historia IG": del día o de la semana. Estilo del modelo (fondo del cuarto, horarios en columna, letra redondeada), con "Turnos disponibles", dónde sacar el turno (WhatsApp e Instagram) y el precio.
+- Los horarios ocupados o que ya pasaron salen tachados con una línea roja fina.
+- Para cambiar el precio: en admin.html buscá STORY_PRICE.
+
+BLOQUEAR HORARIOS Y COMPARTIR
+- Admin: al tocar un horario verde, el botón "Bloquear horario" lo marca como no disponible sin cargar un cliente (almuerzo, trámite). El cliente lo ve como "Ocupado". Para liberarlo, tocá el horario bloqueado y confirmá. Se borran solos al renovarse la semana. No requiere cambiar las reglas de Firestore.
+- Cliente (index.html): botón "Compartir con un amigo" abre WhatsApp con el mensaje y el link de la página. Está solo en index.html, para no compartir nunca el link del admin.
+
+ELEGIR DIAS EN LA HISTORIA
+- Al generar la imagen, debajo aparecen los dias (Lun 19, Mar 20...). En la historia de la semana tocás los que querés que aparezcan, aunque ya hayan pasado o sea hoy después de las 19:00 (por defecto aparecen solo los que todavía quedan). En la historia del día elegís qué día mostrar.
+- Con pocos días, las columnas quedan más separadas.
